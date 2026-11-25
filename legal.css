@@ -6,9 +6,10 @@
   --line: rgba(0, 0, 0, 0.1);
   --jay: #1C6EE8;
   --wren: #2C8A3C;
+  --robin: #D0342C;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #EDEEF0; --soft: #A3A6AD; --bg: #141414; --line: rgba(255, 255, 255, 0.12); --jay: #6EA8FF; --wren: #7DD38B; }
+  :root { --ink: #EDEEF0; --soft: #A3A6AD; --bg: #141414; --line: rgba(255, 255, 255, 0.12); --jay: #6EA8FF; --wren: #7DD38B; --robin: #FF8A7A; }
 }
 * { box-sizing: border-box; }
 body {
@@ -18,12 +19,12 @@ body {
   font: 1rem/1.6 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-/* A thin blue and green band, the home page's two halves. */
+/* A thin blue, green and red band, the home page's three columns. */
 body::before {
   content: "";
   display: block;
   height: 6px;
-  background: linear-gradient(90deg, var(--jay) 50%, var(--wren) 50%);
+  background: linear-gradient(90deg, var(--jay) 33.33%, var(--wren) 33.33% 66.67%, var(--robin) 66.67%);
 }
 main { max-width: 42rem; margin: 0 auto; padding: 28px 22px 56px; }
 nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.95rem; }

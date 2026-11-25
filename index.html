@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jay and Wren</title>
-<meta name="description" content="Two small apps for iPhone and Mac. Jay remembers where your things are. Wren finds great radio, natively on your Mac.">
+<title>Jay, Wren and Robin</title>
+<meta name="description" content="Three small apps for iPhone and Mac. Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac.">
 <meta name="theme-color" content="#EAF2FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1730" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://wherethingsare.at/">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wherethingsare.at/">
-<meta property="og:title" content="Jay and Wren">
-<meta property="og:description" content="Jay remembers where your things are. Wren finds great radio, natively on your Mac.">
+<meta property="og:title" content="Jay, Wren and Robin">
+<meta property="og:description" content="Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac.">
 <meta property="og:image" content="https://wherethingsare.at/icon-512.png">
 <meta name="twitter:card" content="summary">
 <style>
@@ -32,6 +32,12 @@
     --wren-top: #D2EEC4;
     --wren-low: #EDF8E6;
     --wren-glow: rgba(44, 138, 60, 0.30);
+    --robin: #D0342C;
+    --robin-ink: #2B0E0B;
+    --robin-soft: #7A4A44;
+    --robin-top: #FFE1DB;
+    --robin-low: #FFF3EF;
+    --robin-glow: rgba(208, 52, 44, 0.30);
     --foot: #FBFAF7;
     --foot-ink: #5B5E66;
   }
@@ -49,6 +55,12 @@
       --wren-top: #0C1D10;
       --wren-low: #12301A;
       --wren-glow: rgba(110, 210, 120, 0.30);
+      --robin: #FF8A7A;
+      --robin-ink: #FFF1EE;
+      --robin-soft: #D6AAA3;
+      --robin-top: #2A0D0B;
+      --robin-low: #3D1713;
+      --robin-glow: rgba(255, 110, 95, 0.30);
       --foot: #141414;
       --foot-ink: #A3A6AD;
     }
@@ -66,9 +78,9 @@
   .split {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
   }
-  @media (max-width: 780px) {
+  @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; }
     .split section { padding-top: max(44px, env(safe-area-inset-top)); padding-bottom: 48px; }
   }
@@ -79,21 +91,27 @@
     justify-content: flex-start;
     text-align: center;
     /* From the top, so the birds sit level even when one title wraps. */
-    padding: max(clamp(48px, 12vh, 132px), env(safe-area-inset-top)) 28px 56px;
+    padding: max(clamp(48px, 12vh, 132px), env(safe-area-inset-top)) 24px 56px;
   }
   .jay { --accent: var(--jay); --ink: var(--jay-ink); --soft: var(--jay-soft); --glow: var(--jay-glow);
          background: linear-gradient(180deg, var(--jay-top), var(--jay-low)); color: var(--jay-ink); }
   .wren { --accent: var(--wren); --ink: var(--wren-ink); --soft: var(--wren-soft); --glow: var(--wren-glow);
           background: linear-gradient(180deg, var(--wren-top), var(--wren-low)); color: var(--wren-ink); }
+  .robin { --accent: var(--robin); --ink: var(--robin-ink); --soft: var(--robin-soft); --glow: var(--robin-glow);
+           background: linear-gradient(180deg, var(--robin-top), var(--robin-low)); color: var(--robin-ink); }
   .icon {
-    width: clamp(120px, 26vw, 176px);
+    width: clamp(120px, 15vw, 176px);
     height: auto;
     aspect-ratio: 1;
     border-radius: 22.5%;
     box-shadow: 0 24px 60px -18px var(--glow), 0 6px 18px -8px rgba(0, 0, 0, 0.35);
     animation: bob 5s ease-in-out infinite;
   }
-  .wren .icon { animation-delay: -2.5s; }
+  .wren .icon { animation-delay: -1.7s; }
+  .robin .icon { animation-delay: -3.4s; }
+  /* Robin's artwork has slightly rounder corners than the other two. */
+  .robin .icon { border-radius: 24%; }
+  @media (max-width: 900px) { .icon { width: clamp(120px, 34vw, 176px); } }
   @keyframes bob {
     0%, 100% { transform: translateY(0) rotate(-1.5deg); }
     50% { transform: translateY(-10px) rotate(1.5deg); }
@@ -188,6 +206,20 @@
     </a>
     <p class="note" data-de="Version 1.0 · ab macOS 26 · 4 MB">Version 1.0 · macOS 26 or later · 4 MB</p>
     <p class="fine" data-de="Nicht verbunden mit Bandcamp, KEXP oder ORF/FM4.">Not affiliated with Bandcamp, KEXP or ORF/FM4.</p>
+  </section>
+
+  <section class="robin">
+    <img class="icon" src="/robin-512.png" width="512" height="512" alt="Robin, a singing red bird on a branch">
+    <p class="name">Robin</p>
+    <h1 data-de="Raumfeld auf dem Mac">Raumfeld on Your Mac</h1>
+    <p class="slogan" data-de="Raum zum Singen.">Room to sing.</p>
+    <p class="about" data-de="Eine kostenlose, inoffizielle Mac-App für Teufel Raumfeld: Durchsuche deine Musik und spiel sie in jedem Raum, mit Playlists und Line-in. Räume gruppieren, Lautstärken, Sleep-Timer, oder auf dem Mac und per AirPlay hören.">A free, unofficial Mac app for Teufel Raumfeld: search your library and play it in any room, with playlists and line-in. Group rooms, set volumes and a sleep timer, or play on your Mac and to AirPlay.</p>
+    <a class="button" href="/downloads/Robin-1.0.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+      <span data-de="Für den Mac laden">Download for Mac</span>
+    </a>
+    <p class="note" data-de="Version 1.0 · ab macOS 26 · 4 MB">Version 1.0 · macOS 26 or later · 4 MB</p>
+    <p class="fine" data-de="App eines Drittanbieters, nicht verbunden mit der Lautsprecher Teufel GmbH, deren Marken Teufel und Raumfeld sind. Ohne Gewähr.">Third-party app, not affiliated with Lautsprecher Teufel GmbH, whose trademarks Teufel and Raumfeld are. Free and without warranty.</p>
   </section>
 </main>
 <footer>
