@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Hummingbird</title>
+        <item>
+            <title>0.1</title>
+            <pubDate>Sun, 29 Nov 2026 21:20:54 +0100</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li><b>The first alpha, for the family.</b> Hummingbird collects what schools and the Hort publish for each kid and shows the week at a glance: when each kid is at school, what changes, events and tasks, with a briefing written by Apple Intelligence.</li>
+<li>Every entry opens to the message or plan it comes from, and can be marked done or not relevant, for both parents.</li>
+<li>Sources: stundenplan24, EduPage, substitution plans as PDF (with the regular timetable), ILIAS, Kikom and LernSax.</li>
+<li>Share the family with your partner from the settings. Open the app once with right-click → Open; updates arrive by themselves after that.</li>
+</ul>
+]]></description>
+            <enclosure url="https://wherethingsare.at/downloads/hummingbird/Hummingbird-0.1.zip" length="4410800" type="application/octet-stream" sparkle:edSignature="rbZjeVWIZxKfHoWkpwn9YC75c1kwo5a+R523wwxLS8ZMJ5yHu6K5R04dCIQ83OQDjpkOQfZ1/on2SgSUYabKBw=="/>
+        </item>
+    </channel>
+</rss>
