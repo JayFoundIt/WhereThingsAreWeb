@@ -13,6 +13,11 @@ Home page for Jay: Where Things Are and its sister apps Wren and Robin. Plain st
   `downloads/robin/` holds Robin's zips, release notes and Sparkle's `appcast.xml`, written by
   `scripts/release.sh` in Robin's repository, which also writes `robin-releases.html` and the version
   line in Robin's section.
+- `downloads/hummingbird/` holds Hummingbird's alpha: zips, release notes and Sparkle's `appcast.xml`, and
+  `downloads/Hummingbird-latest.zip` is the newest, the link handed out. They're written by
+  `scripts/release.sh` in Hummingbird's repository, which also writes `hummingbird-releases.html`. The home
+  page doesn't offer Hummingbird: the alpha is a development build that runs only on registered Macs.
+  `hummingbird-512.png` (cut from that repository's `Icon/hummingbird.png`) is for the What's new page.
 - Jay's beta is on TestFlight: https://testflight.apple.com/join/M3QuCw3m
 - `404.html` is what GitHub Pages serves for unknown paths.
 - `CNAME` tells GitHub Pages the custom domain. `.nojekyll` switches off Jekyll.
