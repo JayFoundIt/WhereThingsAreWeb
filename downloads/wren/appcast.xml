@@ -3,6 +3,14 @@
     <channel>
         <title>Wren</title>
         <item>
+            <title>1.2</title>
+            <pubDate>Sun, 29 Nov 2026 17:05:12 +0100</pubDate>
+            <sparkle:version>63</sparkle:version>
+            <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://wherethingsare.at/downloads/wren/Wren-1.2.zip" length="5593032" type="application/octet-stream" sparkle:edSignature="iw9aundsweADeRKInqhaXxZnZDd7PAehGFubSBCRtDGG9YY7JM9ChVK3DGEOOyCfZP3/7AVCzXvCj6XPVFnuDQ=="/>
+        </item>
+        <item>
             <title>1.1</title>
             <pubDate>Sun, 29 Nov 2026 13:08:37 +0100</pubDate>
             <sparkle:version>56</sparkle:version>
