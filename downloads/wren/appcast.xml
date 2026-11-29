@@ -9,6 +9,14 @@
             <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <enclosure url="https://wherethingsare.at/downloads/wren/Wren-1.2.zip" length="5593032" type="application/octet-stream" sparkle:edSignature="iw9aundsweADeRKInqhaXxZnZDd7PAehGFubSBCRtDGG9YY7JM9ChVK3DGEOOyCfZP3/7AVCzXvCj6XPVFnuDQ=="/>
+            <description><![CDATA[<ul>
+<li><b>Favourite shows and hosts.</b> On a show's page, star the show or the person hosting it. Their new episodes gather under Favourites, grouped by show and host, with the new ones marked.</li>
+<li><b>Tell the weeks apart.</b> Show cards carry the date and the covers of the first tracks on a band across the picture, so a show with the same picture every week is easy to follow. Settings → Show cards turns them off.</li>
+<li>Liked is now Liked Tracks, next to Favourites in the Library.</li>
+<li>Smoother scrolling through the shows, and pictures take less memory.</li>
+<li>After the update, Wren fetches its show records again once, now with hosts, genres and covers.</li>
+</ul>
+]]></description>
         </item>
         <item>
             <title>1.1</title>
@@ -17,6 +25,12 @@
             <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <enclosure url="https://wherethingsare.at/downloads/wren/Wren-1.1.zip" length="5392923" type="application/octet-stream" sparkle:edSignature="uHSi0tQB1L55sS40nv+2qj/djur1T0fZNYjjJpAxqJix/PK+55OYAc9Dp9RC+t3nOp4Qkh8Mrm+Ljw5lYYOvAQ=="/>
+            <description><![CDATA[<ul>
+<li><b>radioeins.</b> Ten evening music shows from radioeins: Schöne Töne, Desire, Passion, EleKtricity, Elevation, Kaleidoskop, Free Falling, Sounds &amp; Stories, Sister Moon and Swagga!. The station lists their songs without times, so Wren shows the tracklist but can't jump to a track.</li>
+<li><b>Wren updates itself.</b> It looks for a new version once a day, or when you choose Wren → Check for Updates…. Coming from 1.0, download 1.1 once by hand.</li>
+<li>Umlauts, dashes and quotes in show descriptions now show as they should.</li>
+</ul>
+]]></description>
         </item>
     </channel>
 </rss>
