@@ -9,7 +9,10 @@ Home page for Jay: Where Things Are and its sister apps Wren and Robin. Plain st
 - `downloads/Wren-<version>.zip` is the notarized Mac build of Wren, zipped with
   `ditto -c -k --sequesterRsrc --keepParent Wren.app Wren-<version>.zip` (keeps the signature and the
   stapled ticket). For a new version, add the new zip and change the link and the size on the page.
-- `downloads/Robin-<version>.zip` is Robin's notarized Mac build, zipped the same way.
+- `downloads/Robin-1.0.zip` is Robin's first Mac build, zipped the same way. From 1.1 on,
+  `downloads/robin/` holds Robin's zips, release notes and Sparkle's `appcast.xml`, written by
+  `scripts/release.sh` in Robin's repository, which also writes `robin-releases.html` and the version
+  line in Robin's section.
 - Jay's beta is on TestFlight: https://testflight.apple.com/join/M3QuCw3m
 - `404.html` is what GitHub Pages serves for unknown paths.
 - `CNAME` tells GitHub Pages the custom domain. `.nojekyll` switches off Jekyll.
