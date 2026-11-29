@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Robin</title>
+        <item>
+            <title>1.1</title>
+            <pubDate>Sun, 29 Nov 2026 21:15:25 +0100</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<ul>
+<li><b>Robin updates itself.</b> From this version on, new versions arrive by themselves; Robin → Check for Updates… looks right away.</li>
+<li><b>Check for new music.</b> Just added albums to your share? Controls → Check for New Music (or Settings → Library) has Raumfeld look for them now instead of at its next scan, and Robin shows them as soon as they're in. Rescan Everything reads the whole share again.</li>
+</ul>
+]]></description>
+            <enclosure url="https://wherethingsare.at/downloads/robin/Robin-1.1.zip" length="4906957" type="application/octet-stream" sparkle:edSignature="zNsWY3tsEYv6xE3axNyTPCU4kL5M7ib8dJLzGpduLSSp4tVOrjbYh8YEoRL0Zqx4nOpXrUp1XewsQShCKS/zCQ=="/>
+        </item>
+    </channel>
+</rss>
