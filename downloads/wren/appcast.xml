@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Wren</title>
+        <item>
+            <title>1.1</title>
+            <pubDate>Sun, 29 Nov 2026 13:08:37 +0100</pubDate>
+            <sparkle:version>56</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://wherethingsare.at/downloads/wren/Wren-1.1.zip" length="5392923" type="application/octet-stream" sparkle:edSignature="uHSi0tQB1L55sS40nv+2qj/djur1T0fZNYjjJpAxqJix/PK+55OYAc9Dp9RC+t3nOp4Qkh8Mrm+Ljw5lYYOvAQ=="/>
+        </item>
+    </channel>
+</rss>
