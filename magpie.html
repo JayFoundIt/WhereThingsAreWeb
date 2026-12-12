@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installing Magpie · Jay, Wren, Robin and Magpie</title>
+<meta name="description" content="How to install Magpie: the daemon on the Linux machine with the CD drive, and the app on the Mac.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="/legal.css">
+<style>
+  pre, code { font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  pre { margin: 8px 0 12px; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { margin: 8px 0 12px; border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { padding: 6px 10px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  ol { margin: 6px 0 10px; padding-left: 1.4em; }
+</style>
+<script>
+  // Shows one language: German for German browsers, or whichever was picked.
+  document.documentElement.classList.add("js");
+  if (location.hash === "#de" || (location.hash !== "#en" && (navigator.language || "").toLowerCase().startsWith("de"))) {
+    document.documentElement.classList.add("de");
+  }
+</script>
+</head>
+<body>
+<main>
+  <nav>
+    <a class="birds" href="/"><img src="/icon-512.png" alt=""><img src="/wren-512.png" alt=""><img src="/robin-512.png" alt=""><img src="/magpie-512.png" alt="">Jay, Wren, Robin and Magpie</a>
+    <span><a href="#en" onclick="document.documentElement.classList.remove('de')">English</a> · <a href="#de" onclick="document.documentElement.classList.add('de')">Deutsch</a></span>
+  </nav>
+
+  <article lang="en">
+    <h1>Installing Magpie</h1>
+    <p class="lead">Magpie has two parts: a small daemon on the Linux machine that has the CD drive, and an app on the Mac. Install the daemon first.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><b>Mac:</b> Apple Silicon and macOS 27.3 or later.</li>
+      <li><b>Linux:</b> a machine with a CD or DVD drive and systemd. Tested on Debian 12.</li>
+      <li>Both on the same local network.</li>
+    </ul>
+
+    <h2>1. Linux: the daemon</h2>
+    <p>Pick the archive for the machine. <code>uname -m</code> tells which one.</p>
+    <table>
+      <tr><th>Download</th><th>For</th><th><code>uname -m</code></th></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-amd64.tar.gz" download>amd64</a></td><td>64-bit PCs</td><td><code>x86_64</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-arm64.tar.gz" download>arm64</a></td><td>64-bit ARM, such as Raspberry Pi OS (64-bit)</td><td><code>aarch64</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-armhf.tar.gz" download>armhf</a></td><td>32-bit ARM, such as Raspberry Pi OS (32-bit)</td><td><code>armv6l</code>, <code>armv7l</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-386.tar.gz" download>386</a></td><td>32-bit PCs</td><td><code>i686</code></td></tr>
+    </table>
+    <p>On the Linux machine, for example for a 64-bit PC:</p>
+<pre>curl -LO https://wherethingsare.at/downloads/magpie/magpied-0.1-linux-amd64.tar.gz
+tar xzf magpied-0.1-linux-amd64.tar.gz
+sudo sh magpied-0.1-linux-amd64/install.sh</pre>
+    <p>That installs <code>magpied</code> to <code>/usr/local/bin</code> and a systemd service that starts at boot. The service runs as a throwaway user whose only extra right is the CD drive. Check that it runs:</p>
+<pre>systemctl status magpied</pre>
+    <ul>
+      <li>The service takes the first <code>/dev/sr*</code> it can open. For another drive, set <code>-device /dev/sr1</code> in <code>/etc/systemd/system/magpied.service</code>.</li>
+      <li>It expects the drive to belong to the group <code>cdrom</code>, as on Debian, Ubuntu and Raspberry Pi OS. Where the group has another name, change <code>SupplementaryGroups</code> in that file.</li>
+      <li>A firewall has to let in TCP port 9180, and UDP port 5353 so the Mac can find the drive.</li>
+      <li>Checksums of the archives: <a href="/downloads/magpie/SHA256SUMS">SHA256SUMS</a>.</li>
+    </ul>
+
+    <h2>2. Mac: the app</h2>
+    <ol>
+      <li>Download <a href="/downloads/magpie/Magpie-0.1.zip" download>Magpie-0.1.zip</a>, unzip it and move Magpie to the Applications folder. macOS only loads drivers from apps in that folder.</li>
+      <li>Open Magpie. It lives in the menu bar: a magpie's head next to a disc.</li>
+      <li>Click the icon, then <b>Activate Driver</b>. macOS asks you to allow the driver in System Settings → General → Login Items &amp; Extensions → Driver Extensions.</li>
+      <li>Allow Magpie to find devices on your local network when macOS asks. Without that it cannot see the drive.</li>
+      <li>Click the icon again. The Linux machine is listed under “CD drives on the network”; switch it on.</li>
+    </ol>
+    <p>A disc in the drive now shows up on the Mac like any CD, and Music can play and import it. The Eject button opens the real drive's tray. Magpie has to keep running while you use the drive; its Settings have “Open Magpie at login”.</p>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>For networks you trust.</b> The daemon has no password and no encryption: anyone who can reach it on the network can read the disc and open the tray. It refuses commands that write to the drive.</li>
+      <li><b>It is a first version.</b> Audio CDs play and import in Music with one Mac and one drive. Data discs and other apps are untested.</li>
+    </ul>
+
+    <h2>Removing it</h2>
+    <ul>
+      <li><b>Mac:</b> in Magpie's Settings choose Deactivate Driver, quit Magpie and delete the app.</li>
+      <li><b>Linux:</b> <code>sudo sh magpied-0.1-linux-amd64/install.sh remove</code></li>
+    </ul>
+
+    <p class="updated">Magpie is free and open source: <a href="https://github.com/JulianEberius/Magpie">github.com/JulianEberius/Magpie</a>. Version 0.1, 12 December 2026.</p>
+  </article>
+
+  <article lang="de">
+    <h1>Magpie installieren</h1>
+    <p class="lead">Magpie hat zwei Teile: einen kleinen Dienst auf dem Linux-Rechner mit dem CD-Laufwerk und eine App auf dem Mac. Installiere zuerst den Dienst.</p>
+
+    <h2>Was du brauchst</h2>
+    <ul>
+      <li><b>Mac:</b> Apple Silicon und macOS 27.3 oder neuer.</li>
+      <li><b>Linux:</b> ein Rechner mit CD- oder DVD-Laufwerk und systemd. Getestet mit Debian 12.</li>
+      <li>Beide im selben lokalen Netz.</li>
+    </ul>
+
+    <h2>1. Linux: der Dienst</h2>
+    <p>Wähle das Archiv für den Rechner. <code>uname -m</code> zeigt, welches passt.</p>
+    <table>
+      <tr><th>Download</th><th>Für</th><th><code>uname -m</code></th></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-amd64.tar.gz" download>amd64</a></td><td>64-Bit-PCs</td><td><code>x86_64</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-arm64.tar.gz" download>arm64</a></td><td>64-Bit-ARM, etwa Raspberry Pi OS (64 Bit)</td><td><code>aarch64</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-armhf.tar.gz" download>armhf</a></td><td>32-Bit-ARM, etwa Raspberry Pi OS (32 Bit)</td><td><code>armv6l</code>, <code>armv7l</code></td></tr>
+      <tr><td><a href="/downloads/magpie/magpied-0.1-linux-386.tar.gz" download>386</a></td><td>32-Bit-PCs</td><td><code>i686</code></td></tr>
+    </table>
+    <p>Auf dem Linux-Rechner, zum Beispiel für einen 64-Bit-PC:</p>
+<pre>curl -LO https://wherethingsare.at/downloads/magpie/magpied-0.1-linux-amd64.tar.gz
+tar xzf magpied-0.1-linux-amd64.tar.gz
+sudo sh magpied-0.1-linux-amd64/install.sh</pre>
+    <p>Das installiert <code>magpied</code> nach <code>/usr/local/bin</code> und einen systemd-Dienst, der beim Hochfahren startet. Der Dienst läuft als Wegwerf-Benutzer, der nur zusätzlich auf das CD-Laufwerk zugreifen darf. Prüfe, ob er läuft:</p>
+<pre>systemctl status magpied</pre>
+    <ul>
+      <li>Der Dienst nimmt das erste <code>/dev/sr*</code>, das sich öffnen lässt. Für ein anderes Laufwerk trage <code>-device /dev/sr1</code> in <code>/etc/systemd/system/magpied.service</code> ein.</li>
+      <li>Er erwartet, dass das Laufwerk der Gruppe <code>cdrom</code> gehört, wie bei Debian, Ubuntu und Raspberry Pi OS. Heißt die Gruppe anders, ändere <code>SupplementaryGroups</code> in dieser Datei.</li>
+      <li>Eine Firewall muss TCP-Port 9180 hereinlassen, und UDP-Port 5353, damit der Mac das Laufwerk findet.</li>
+      <li>Prüfsummen der Archive: <a href="/downloads/magpie/SHA256SUMS">SHA256SUMS</a>.</li>
+    </ul>
+
+    <h2>2. Mac: die App</h2>
+    <ol>
+      <li>Lade <a href="/downloads/magpie/Magpie-0.1.zip" download>Magpie-0.1.zip</a>, entpacke es und lege Magpie in den Ordner „Programme“. macOS lädt Treiber nur aus Apps in diesem Ordner.</li>
+      <li>Öffne Magpie. Es sitzt in der Menüleiste: ein Elsternkopf neben einer Scheibe.</li>
+      <li>Klicke auf das Symbol und dann auf <b>Activate Driver</b>. macOS bittet dich, den Treiber in Systemeinstellungen → Allgemein → Anmeldeobjekte &amp; Erweiterungen → Treibererweiterungen zu erlauben.</li>
+      <li>Erlaube Magpie, Geräte im lokalen Netzwerk zu finden, wenn macOS fragt. Ohne das sieht es das Laufwerk nicht.</li>
+      <li>Klicke noch einmal auf das Symbol. Der Linux-Rechner steht unter „CD drives on the network“; schalte ihn ein.</li>
+    </ol>
+    <p>Eine CD im Laufwerk erscheint jetzt auf dem Mac wie jede andere, und Musik kann sie abspielen und importieren. Der Knopf „Eject“ öffnet die Schublade des echten Laufwerks. Magpie muss laufen, solange du das Laufwerk nutzt; in den Einstellungen gibt es „Open Magpie at login“.</p>
+
+    <h2>Gut zu wissen</h2>
+    <ul>
+      <li><b>Für Netze, denen du vertraust.</b> Der Dienst hat kein Passwort und keine Verschlüsselung: Wer ihn im Netz erreicht, kann die CD lesen und die Schublade öffnen. Befehle, die auf das Laufwerk schreiben, lehnt er ab.</li>
+      <li><b>Es ist eine erste Version.</b> Audio-CDs lassen sich in Musik abspielen und importieren, mit einem Mac und einem Laufwerk. Daten-CDs und andere Apps sind nicht getestet.</li>
+    </ul>
+
+    <h2>Entfernen</h2>
+    <ul>
+      <li><b>Mac:</b> Wähle in Magpies Einstellungen „Deactivate Driver“, beende Magpie und lösche die App.</li>
+      <li><b>Linux:</b> <code>sudo sh magpied-0.1-linux-amd64/install.sh remove</code></li>
+    </ul>
+
+    <p class="updated">Magpie ist kostenlos und quelloffen: <a href="https://github.com/JulianEberius/Magpie">github.com/JulianEberius/Magpie</a>. Version 0.1, 12. Dezember 2026.</p>
+  </article>
+</main>
+</body>
+</html>

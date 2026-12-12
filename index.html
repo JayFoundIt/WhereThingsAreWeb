@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jay, Wren and Robin</title>
-<meta name="description" content="Three small apps for iPhone and Mac. Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac.">
+<title>Jay, Wren, Robin and Magpie</title>
+<meta name="description" content="Four small apps for iPhone and Mac. Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac. Magpie brings a CD drive on your network to the Mac.">
 <meta name="theme-color" content="#EAF2FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1730" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://wherethingsare.at/">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wherethingsare.at/">
-<meta property="og:title" content="Jay, Wren and Robin">
-<meta property="og:description" content="Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac.">
+<meta property="og:title" content="Jay, Wren, Robin and Magpie">
+<meta property="og:description" content="Jay remembers where your things are. Wren finds great radio, natively on your Mac. Robin plays your Teufel Raumfeld speakers from the Mac. Magpie brings a CD drive on your network to the Mac.">
 <meta property="og:image" content="https://wherethingsare.at/icon-512.png">
 <meta name="twitter:card" content="summary">
 <style>
@@ -38,6 +38,12 @@
     --robin-top: #FFE1DB;
     --robin-low: #FFF3EF;
     --robin-glow: rgba(208, 52, 44, 0.30);
+    --magpie: #6B4FD0;
+    --magpie-ink: #1B1530;
+    --magpie-soft: #5A5275;
+    --magpie-top: #E4DCFF;
+    --magpie-low: #F4F0FF;
+    --magpie-glow: rgba(107, 79, 208, 0.30);
     --foot: #FBFAF7;
     --foot-ink: #5B5E66;
   }
@@ -61,6 +67,12 @@
       --robin-top: #2A0D0B;
       --robin-low: #3D1713;
       --robin-glow: rgba(255, 110, 95, 0.30);
+      --magpie: #B5A2FF;
+      --magpie-ink: #F4F1FF;
+      --magpie-soft: #B4ABD0;
+      --magpie-top: #150F2B;
+      --magpie-low: #211842;
+      --magpie-glow: rgba(150, 120, 255, 0.32);
       --foot: #141414;
       --foot-ink: #A3A6AD;
     }
@@ -78,7 +90,11 @@
   .split {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+  /* Four across only where a column stays wide enough; then two by two. */
+  @media (max-width: 1500px) {
+    .split { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; }
@@ -99,6 +115,8 @@
           background: linear-gradient(180deg, var(--wren-top), var(--wren-low)); color: var(--wren-ink); }
   .robin { --accent: var(--robin); --ink: var(--robin-ink); --soft: var(--robin-soft); --glow: var(--robin-glow);
            background: linear-gradient(180deg, var(--robin-top), var(--robin-low)); color: var(--robin-ink); }
+  .magpie { --accent: var(--magpie); --ink: var(--magpie-ink); --soft: var(--magpie-soft); --glow: var(--magpie-glow);
+            background: linear-gradient(180deg, var(--magpie-top), var(--magpie-low)); color: var(--magpie-ink); }
   .icon {
     width: clamp(120px, 15vw, 176px);
     height: auto;
@@ -109,6 +127,7 @@
   }
   .wren .icon { animation-delay: -1.7s; }
   .robin .icon { animation-delay: -3.4s; }
+  .magpie .icon { animation-delay: -0.9s; }
   /* Robin's artwork has slightly rounder corners than the other two. */
   .robin .icon { border-radius: 24%; }
   @media (max-width: 900px) { .icon { width: clamp(120px, 34vw, 176px); } }
@@ -221,6 +240,22 @@
     </a>
     <p class="note"><span data-de="Version 1.1 · ab macOS 26 · 5 MB">Version 1.1 · macOS 26 or later · 5 MB</span> · <a href="/robin-releases.html" data-de="Was ist neu">What's new</a></p>
     <p class="fine" data-de="App eines Drittanbieters, nicht verbunden mit der Lautsprecher Teufel GmbH, deren Marken Teufel und Raumfeld sind. Ohne Gewähr.">Third-party app, not affiliated with Lautsprecher Teufel GmbH, whose trademarks Teufel and Raumfeld are. Free and without warranty.</p>
+  </section>
+
+  <section class="magpie">
+    <img class="icon" src="/magpie-512.png" width="512" height="512" alt="Magpie, a singing magpie holding a CD">
+    <p class="name">Magpie</p>
+    <h1 data-de="CD-Laufwerk im Netz">A CD Drive on Your Network</h1>
+    <p class="slogan" data-de="Glänzende Scheiben, von nebenan.">Shiny discs, from the next room.</p>
+    <p class="about" data-de="Das CD-Laufwerk eines Linux-Rechners erscheint auf dem Mac wie ein eigenes: Musik spielt und importiert seine CDs.">The CD drive of a Linux machine shows up on your Mac like its own: Music plays and imports its discs.</p>
+    <a class="button" href="/downloads/magpie/Magpie-0.1.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+      <span data-de="Für den Mac laden">Download for Mac</span>
+    </a>
+    <p class="note"><span data-de="Version 0.1 · ab macOS 27.3, Apple Silicon · 4 MB">Version 0.1 · macOS 27.3 or later, Apple Silicon · 4 MB</span></p>
+    <p class="note"><span data-de="Für Linux:">For Linux:</span> <a href="/downloads/magpie/magpied-0.1-linux-amd64.tar.gz" download>amd64</a> · <a href="/downloads/magpie/magpied-0.1-linux-arm64.tar.gz" download>arm64</a> · <a href="/downloads/magpie/magpied-0.1-linux-armhf.tar.gz" download>armhf</a> · <a href="/downloads/magpie/magpied-0.1-linux-386.tar.gz" download>386</a></p>
+    <p class="note"><a href="/magpie.html" data-de="Installation">How to install</a> · <a href="https://github.com/JulianEberius/Magpie" data-de="Quellcode">Source</a></p>
+    <p class="fine" data-de="Kostenlos und ohne Gewähr. Nur für Netze, denen du vertraust.">Free and without warranty. For networks you trust.</p>
   </section>
 </main>
 <footer>

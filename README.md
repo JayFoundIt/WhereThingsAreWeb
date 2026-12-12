@@ -2,7 +2,8 @@
 
 Home page for Jay: Where Things Are and its sister apps Wren and Robin. Plain static files, no build step.
 
-- `index.html` is the home page: Jay (blue), Wren (green) and Robin (red) side by side, stacked on phones. Styles
+- `index.html` is the home page: Jay (blue), Wren (green), Robin (red) and Magpie (violet) side by side on
+  wide screens, two by two below 1500 px, stacked on phones. Styles
   and the German/English switch are inline. Nothing is loaded from other hosts.
 - `privacy.html` and `imprint.html` (Datenschutz, Impressum) hold both languages; a German browser
   gets German, the links at the top switch. They share `legal.css`.
@@ -18,6 +19,12 @@ Home page for Jay: Where Things Are and its sister apps Wren and Robin. Plain st
   `scripts/release.sh` in Hummingbird's repository, which also writes `hummingbird-releases.html`. The home
   page doesn't offer Hummingbird: the alpha is a development build that runs only on registered Macs.
   `hummingbird-512.png` (cut from that repository's `Icon/hummingbird.png`) is for the What's new page.
+- Magpie (violet) is the fourth section of the home page. `downloads/magpie/` holds `Magpie-<version>.zip`
+  (the notarized Mac build from `Scripts/release.sh` in Magpie's repository, zipped like Wren's), the Linux
+  daemon as `magpied-<version>-linux-<arch>.tar.gz` for amd64, arm64, armhf and 386 with `SHA256SUMS`
+  (from `make -C Daemon dist` there). `magpie.html` is the install guide in both languages, and
+  `magpie-512.png` is cut from that repository's `Art/Magpie.png` with its white margin cropped off. For a
+  new version, replace the files and change the links, version and sizes in `index.html` and `magpie.html`.
 - Jay's beta is on TestFlight: https://testflight.apple.com/join/M3QuCw3m
 - `404.html` is what GitHub Pages serves for unknown paths.
 - `CNAME` tells GitHub Pages the custom domain. `.nojekyll` switches off Jekyll.
